@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { InvoiceResponse } from '~/types/invoice'
+import type { Invoice, InvoiceResponse } from '~/types/invoice'
 import {
   formatInvoiceAmount,
   formatInvoiceDate,
@@ -18,6 +18,10 @@ const { data, status, error, refresh } = await useFetch<InvoiceResponse>(
 )
 
 const invoice = computed(() => data.value?.data)
+
+function handleInvoiceUpdated(updatedInvoice: Invoice): void {
+  data.value = { data: updatedInvoice }
+}
 </script>
 
 <template>
@@ -171,6 +175,11 @@ const invoice = computed(() => data.value?.data)
             </dl>
           </div>
         </div>
+
+        <InvoiceEditForm
+          :invoice="invoice"
+          @updated="handleInvoiceUpdated"
+        />
       </template>
 
       <template #fallback>
